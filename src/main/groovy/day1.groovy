@@ -29,19 +29,19 @@ Analyze your list of IDs. What do you get if you multiply together the three IDs
 
 class DustyShed {
     static List<Integer> parseIds(String input) {
-        throw new UnsupportedOperationException("Not implemented yet")
+        input.split(/\s+/).findAll { it }.collect { it as Integer }
     }
 
     static Map<Integer, Integer> countFrequencies(List<Integer> ids) {
-        throw new UnsupportedOperationException("Not implemented yet")
+        ids.countBy { it }
     }
 
     static List<Integer> findTopThreeIds(List<Integer> ids) {
-        throw new UnsupportedOperationException("Not implemented yet")
+         countFrequencies(ids).sort { -it.value }.keySet().toList().take(3)
     }
 
     static long multiplyTopThreeIds(String input) {
-        throw new UnsupportedOperationException("Not implemented yet")
+        findTopThreeIds(parseIds(input)).inject(1L) { acc, id -> acc * id }
     }
 }
 
